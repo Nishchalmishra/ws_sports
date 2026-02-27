@@ -2,6 +2,7 @@ import { db } from "../db/db.js"
 import {matches} from "../db/schema.js"
 import { getMatchStatus } from "../utils/match-status.js";
 import { createMatchSchema, listMatchesQuerySchema } from "../validation/matches.js";
+// import {broadCastMatchCreated} from "../ws/server.js"
 
 export const healthCheck = (req, res) => {
     res.status(200).json({ message: "OK" });
@@ -31,6 +32,10 @@ export const createMatch = async(req, res) => {
             awayScore: awayScore ?? 0,
             status: getMatchStatus(startTime, endTime)
         }).returning();
+
+        if(res.app.locals.broadCastMatchCreated) {
+            res.app.locals.broadCastMatchCreated(event);
+        }
 
         res.status(201).json({data:event});
 
