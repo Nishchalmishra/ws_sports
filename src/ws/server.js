@@ -39,11 +39,29 @@ export function attachWebSocketServer(server) {
     })
 
     wss.on("connection", (socket) => {
+
+        socket.isAlive = true
+        socket.on("pong", () => {
+            socket.isAlive = true
+        })
+
         sendJson(socket, { type: "hello" })
 
         socket.on("error", (error) => {
             console.log("Server is not responding", error)
         })
+
+
+        const interval = setInterval(() => {
+            wss.clients.forEach((ws) => {
+                if(wss.isAlive === false) {
+                    return ws.terminate();
+                }
+                ws.isAlive = false;
+                ws.ping();
+            })
+        },30000)
+
         socket.on("close", () => {
             console.log("Client disconnected")
         })
