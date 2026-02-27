@@ -1,4 +1,4 @@
-import { iso, z } from "zod";
+import { z } from "zod";
 
 const nonEmptyString = z.string().trim().min(1);
 const nonNegativeInt = z.coerce.number().int().min(0);
@@ -26,8 +26,8 @@ export const createMatchSchema = z
     sports: nonEmptyString,
     homeTeam: nonEmptyString,
     awayTeam: nonEmptyString,
-    startTime: isoDateString,
-    endTime: isoDateString,
+    startTime: z.iso.time(),
+    endTime: z.iso.time(),
     homeScore: nonNegativeInt.optional(),
     awayScore: nonNegativeInt.optional(),
   })
