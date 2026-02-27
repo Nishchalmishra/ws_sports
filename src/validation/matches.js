@@ -13,10 +13,6 @@ export const MATCH_STATUS = {
   FINISHED: "finished",
 };
 
-const isoDateString = z.string().refine((val)=> !isNaN(Date.parse(val)), {
-  message: "must be a valid ISO date string",
-});
-
 export const matchIdParamSchema = z.object({
   id: z.coerce.number().int().positive(),
 });
@@ -26,8 +22,8 @@ export const createMatchSchema = z
     sports: nonEmptyString,
     homeTeam: nonEmptyString,
     awayTeam: nonEmptyString,
-    startTime: z.iso.time(),
-    endTime: z.iso.time(),
+    startTime: z.iso.datetime(),
+    endTime: z.iso.datetime(),
     homeScore: nonNegativeInt.optional(),
     awayScore: nonNegativeInt.optional(),
   })
@@ -43,6 +39,7 @@ export const createMatchSchema = z
       });
     }
   });
+  
 
 export const updateScoreSchema = z.object({
   homeScore: nonNegativeInt,
